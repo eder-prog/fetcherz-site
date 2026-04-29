@@ -1,0 +1,85 @@
+const steps = [
+  {
+    number: "01",
+    title: "Definição de ICP",
+    description: "Mapeamos seu cliente ideal. Cargo, setor, tamanho, região."
+  },
+  {
+    number: "02",
+    title: "Construção de lista",
+    description: "Extraímos da nossa base os contatos que fazem sentido."
+  },
+  {
+    number: "03",
+    title: "Cadência multicanal",
+    description: "E-mail, ligação, WhatsApp. Sequência personalizada por perfil."
+  },
+  {
+    number: "04",
+    title: "Qualificação",
+    description: "Filtramos quem tem interesse real. Nada de reunião furada."
+  },
+  {
+    number: "05",
+    title: "Agendamento",
+    description: "Lead qualificado vai direto pra sua agenda. Você só fecha."
+  }
+]
+
+export function Process() {
+  return (
+    <section id="processo" className="relative py-24">
+      {/* Background accent */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-card/30 to-transparent" />
+      
+      <div className="relative mx-auto max-w-6xl px-6">
+        <div className="mb-16 text-center">
+          <p className="text-xs font-medium uppercase tracking-widest text-primary">Processo</p>
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            5 passos. Pipeline cheio.
+          </h2>
+        </div>
+
+        <div className="relative">
+          {/* Connection line */}
+          <div className="absolute left-8 top-0 hidden h-full w-px bg-gradient-to-b from-primary/50 via-primary/20 to-transparent lg:left-1/2 lg:block" />
+
+          <div className="space-y-8 lg:space-y-0">
+            {steps.map((step, index) => (
+              <div 
+                key={index}
+                className={`relative flex flex-col lg:flex-row lg:items-center ${
+                  index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
+                }`}
+              >
+                {/* Content */}
+                <div className={`flex-1 ${index % 2 === 0 ? 'lg:pr-16 lg:text-right' : 'lg:pl-16'}`}>
+                  <div className={`border border-border bg-card/50 p-6 ${index % 2 === 0 ? 'lg:ml-auto lg:mr-0' : 'lg:ml-0 lg:mr-auto'} max-w-md`}>
+                    <div className="flex items-center gap-4 lg:hidden">
+                      <span className="flex h-10 w-10 items-center justify-center border border-primary/30 bg-primary/10 text-sm font-semibold text-primary">
+                        {step.number}
+                      </span>
+                      <h3 className="text-lg font-medium text-foreground">{step.title}</h3>
+                    </div>
+                    <h3 className="hidden text-lg font-medium text-foreground lg:block">{step.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground lg:mt-3">{step.description}</p>
+                  </div>
+                </div>
+
+                {/* Center node - desktop */}
+                <div className="hidden lg:flex lg:flex-shrink-0 lg:items-center lg:justify-center">
+                  <span className="relative z-10 flex h-12 w-12 items-center justify-center border border-primary/40 bg-background text-sm font-semibold text-primary">
+                    {step.number}
+                  </span>
+                </div>
+
+                {/* Empty space for alternating layout */}
+                <div className="hidden flex-1 lg:block" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

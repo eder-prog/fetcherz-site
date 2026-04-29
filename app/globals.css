@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Pintar o fundo já no primeiro paint (antes do Tailwind processar utilitários)
+   para evitar FOUC / flash branco no carregamento. */
+html {
+  background-color: #0B1530;
+  color-scheme: dark;
+}
+body {
+  background-color: #0B1530;
+  color: #F5F5F7;
+}
+
+:root {
+  /* Fetcherz - Navy Profundo & Laranja Vibrante */
+  --background: #0B1530;
+  --foreground: #F5F5F7;
+  --card: #142048;
+  --card-foreground: #F5F5F7;
+  --popover: #142048;
+  --popover-foreground: #F5F5F7;
+  --primary: #F97316;
+  --primary-foreground: #0B1530;
+  --secondary: #1A2854;
+  --secondary-foreground: #F5F5F7;
+  --muted: #1F2D5C;
+  --muted-foreground: #94A0BD;
+  --accent: #F97316;
+  --accent-foreground: #0B1530;
+  --destructive: #DC2626;
+  --destructive-foreground: #FAFAFA;
+  --border: #253466;
+  --input: #1A2854;
+  --ring: #F97316;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: 'Space Grotesk', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B1530;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #253466;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #34457D;
+}
+
+/* Selection */
+::selection {
+  background: rgba(249, 115, 22, 0.35);
+  color: #F5F5F7;
+}
