@@ -1,10 +1,10 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { 
-  TrendingUp, 
-  Users, 
-  Briefcase, 
+import {
+  TrendingUp,
+  Users,
+  Briefcase,
   Globe,
   Activity,
   Target
@@ -19,7 +19,7 @@ const signals = [
   {
     icon: Briefcase,
     title: "Vagas Abertas",
-    description: "Contratações em áreas específicas revelam prioridades estratégicas e budget disponível para investimento."
+    description: "Contratações em áreas específicas revelam prioridades estratégicas e budget disponível pra investimento."
   },
   {
     icon: Globe,
@@ -29,12 +29,14 @@ const signals = [
   {
     icon: Activity,
     title: "Notícias e Eventos",
-    description: "Fusões, aquisições, rodadas de investimento e expansões criam janelas de oportunidade únicas."
+    // REFINADO: "criam" → "abrem" (verbo mais ativo)
+    description: "Fusões, aquisições, rodadas de investimento e expansões abrem janelas de oportunidade únicas."
   },
   {
     icon: Users,
     title: "Mudanças de Cargo",
-    description: "Novos executivos em posições-chave tendem a buscar novas soluções nos primeiros 90 dias."
+    // REFINADO: "tendem a" → "costumam" (menos hedged)
+    description: "Novos executivos em posições-chave costumam buscar novas soluções nos primeiros 90 dias."
   },
   {
     icon: Target,
@@ -46,24 +48,27 @@ const signals = [
 export function IntentData() {
   return (
     <section id="intent-data" className="relative py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left Content */}
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
           >
-            <span className="text-sm font-medium text-primary uppercase tracking-wider">Intent Data</span>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
-              Sabemos quem está pronto para comprar
+            <span className="text-xs font-medium uppercase tracking-widest text-primary">Intent Data</span>
+            {/* H2 REFINADO: anti-pattern + payoff "agora" (cria urgência implícita sem fake-scarcity) */}
+            <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+              <strong className="font-semibold">Não prospectamos no escuro.</strong>
+              <br />
+              Sabemos quem está pronto pra comprar — agora.
             </h2>
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              Enquanto outros vendem listas frias, nós identificamos empresas com <strong className="text-foreground">sinais reais de intenção de compra</strong>. 
-              Nossa IA analisa centenas de fontes para encontrar o momento certo de abordar cada prospect.
+            {/* Subhead REFINADO: "outros" → "a maioria"; "analisa" → "cruza" */}
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              Enquanto a maioria vende <strong className="text-foreground">listas frias</strong>, a Fetcherz identifica empresas com <strong className="text-foreground">sinais reais de intenção de compra</strong>. Nossa IA cruza centenas de fontes pra encontrar o momento certo de cada abordagem.
             </p>
-            
+
             <div className="mt-8 space-y-4">
               {[
                 "Análise em tempo real de +50 fontes de dados",
@@ -75,8 +80,8 @@ export function IntentData() {
                   key={index}
                   initial={{ opacity: 0, x: -10 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1, duration: 0.4 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ delay: index * 0.08, duration: 0.4 }}
                   className="flex items-center gap-3"
                 >
                   <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/20">
@@ -89,11 +94,11 @@ export function IntentData() {
           </motion.div>
 
           {/* Right - Signal Cards */}
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
             className="grid gap-4 sm:grid-cols-2"
           >
             {signals.map((signal, index) => (
@@ -101,7 +106,7 @@ export function IntentData() {
                 key={index}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: "-100px" }}
                 transition={{ delay: index * 0.08, duration: 0.4 }}
                 className="group rounded-xl border border-border bg-card p-5 transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
               >
@@ -109,7 +114,7 @@ export function IntentData() {
                 <h3 className="mt-3 text-sm font-semibold text-foreground">
                   {signal.title}
                 </h3>
-                <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                   {signal.description}
                 </p>
               </motion.div>

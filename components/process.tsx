@@ -1,3 +1,7 @@
+"use client"
+
+import { motion } from "framer-motion"
+
 const steps = [
   {
     number: "01",
@@ -28,17 +32,24 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="processo" className="relative py-24">
+    // id="processo" — destino do CTA secundário do Hero ("Ver como funciona")
+    <section id="processo" className="relative py-24 lg:py-32">
       {/* Background accent */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-card/30 to-transparent" />
-      
-      <div className="relative mx-auto max-w-6xl px-6">
-        <div className="mb-16 text-center">
+
+      <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="mb-16 text-center"
+        >
           <p className="text-xs font-medium uppercase tracking-widest text-primary">Processo</p>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             5 passos. Pipeline cheio.
           </h2>
-        </div>
+        </motion.div>
 
         <div className="relative">
           {/* Connection line */}
@@ -46,17 +57,21 @@ export function Process() {
 
           <div className="space-y-8 lg:space-y-0">
             {steps.map((step, index) => (
-              <div 
+              <motion.div
                 key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
                 className={`relative flex flex-col lg:flex-row lg:items-center ${
                   index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
                 }`}
               >
                 {/* Content */}
                 <div className={`flex-1 ${index % 2 === 0 ? 'lg:pr-16 lg:text-right' : 'lg:pl-16'}`}>
-                  <div className={`border border-border bg-card/50 p-6 ${index % 2 === 0 ? 'lg:ml-auto lg:mr-0' : 'lg:ml-0 lg:mr-auto'} max-w-md`}>
+                  <div className={`rounded-xl border border-border bg-card/50 p-6 ${index % 2 === 0 ? 'lg:ml-auto lg:mr-0' : 'lg:ml-0 lg:mr-auto'} max-w-md`}>
                     <div className="flex items-center gap-4 lg:hidden">
-                      <span className="flex h-10 w-10 items-center justify-center border border-primary/30 bg-primary/10 text-sm font-semibold text-primary">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-sm font-semibold text-primary">
                         {step.number}
                       </span>
                       <h3 className="text-lg font-medium text-foreground">{step.title}</h3>
@@ -68,14 +83,14 @@ export function Process() {
 
                 {/* Center node - desktop */}
                 <div className="hidden lg:flex lg:flex-shrink-0 lg:items-center lg:justify-center">
-                  <span className="relative z-10 flex h-12 w-12 items-center justify-center border border-primary/40 bg-background text-sm font-semibold text-primary">
+                  <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-lg border border-primary/40 bg-background text-sm font-semibold text-primary">
                     {step.number}
                   </span>
                 </div>
 
                 {/* Empty space for alternating layout */}
                 <div className="hidden flex-1 lg:block" />
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
