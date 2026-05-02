@@ -112,13 +112,13 @@ export function CTA() {
             </motion.div>
           </div>
 
-          {/* Mobile fallback: texto centralizado dentro do card (image escondida em mobile) */}
+          {/* Mobile fallback: texto + imagem v7 + buttons (stack vertical) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="relative px-6 py-16 text-center lg:hidden"
+            className="relative px-6 py-12 text-center lg:hidden"
           >
             <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               Coloque reuniões qualificadas
@@ -130,7 +130,25 @@ export function CTA() {
               Agende uma demonstração de 30 minutos. Sem compromisso, sem enrolação.
             </p>
 
-            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+            {/* Mobile-only image — between sub e buttons */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
+              className="relative my-8 aspect-video w-full overflow-hidden rounded-xl border border-border/50 shadow-xl shadow-primary/10"
+            >
+              <Image
+                src="/character/v7-cta-calendar.png"
+                alt="Operador Fetcherz preenchendo um calendário com reuniões qualificadas"
+                fill
+                sizes="(max-width: 1023px) 100vw, 0px"
+                className="object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/0 via-transparent to-primary/10" />
+            </motion.div>
+
+            <div className="mt-2 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Button size="lg" className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
                 Agendar demonstração
                 <ArrowRight className="ml-2 h-4 w-4" />

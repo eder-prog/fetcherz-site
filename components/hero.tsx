@@ -114,6 +114,25 @@ export function Hero() {
 
       <div className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-6xl flex-col justify-center px-6 py-20 lg:px-8">
         <div className="max-w-3xl">
+          {/* Mobile-only character image — top of hero, hidden on lg+ (desktop usa bg full) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="relative mb-8 aspect-[16/10] w-full overflow-hidden rounded-xl border border-border/40 shadow-xl shadow-primary/10 lg:hidden"
+          >
+            <Image
+              src="/character/v2-hero.png"
+              alt="Operador autônomo Fetcherz"
+              fill
+              priority
+              sizes="(max-width: 1023px) 100vw, 0px"
+              className="object-cover object-right"
+            />
+            {/* Gradient mask sutil pra integrar com o fundo */}
+            <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+          </motion.div>
+
           {/* Badge — PRESERVADO (Camila veto: porta de entrada da página) */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}

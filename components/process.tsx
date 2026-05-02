@@ -84,15 +84,38 @@ export function Process() {
                 >
                   {/* Content */}
                   <div className={`flex-1 ${isReversed ? "lg:pl-16" : "lg:pr-16 lg:text-right"}`}>
-                    <div className={`rounded-xl border border-border bg-card/50 p-6 ${isReversed ? "lg:ml-0 lg:mr-auto" : "lg:ml-auto lg:mr-0"} max-w-md`}>
-                      <div className="flex items-center gap-4 lg:hidden">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-sm font-semibold text-primary">
-                          {step.number}
-                        </span>
-                        <h3 className="text-lg font-medium text-foreground">{step.title}</h3>
+                    <div className={`overflow-hidden rounded-xl border border-border bg-card/50 ${isReversed ? "lg:ml-0 lg:mr-auto" : "lg:ml-auto lg:mr-0"} max-w-md`}>
+                      {/* Mobile-only image — top of card (lg esconde porque imagem vai pro side via zigzag) */}
+                      {step.image && (
+                        <motion.div
+                          initial={{ opacity: 0, scale: 1.04 }}
+                          whileInView={{ opacity: 1, scale: 1 }}
+                          viewport={{ once: true, margin: "-50px" }}
+                          transition={{ duration: 0.6, ease: "easeOut" }}
+                          className="relative aspect-[4/3] w-full lg:hidden"
+                        >
+                          <Image
+                            src={step.image}
+                            alt={step.imageAlt}
+                            fill
+                            sizes="(max-width: 1023px) 100vw, 0px"
+                            className="object-cover"
+                          />
+                          {/* Gradient bottom-edge sutil */}
+                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-card/40" />
+                        </motion.div>
+                      )}
+
+                      <div className="p-6">
+                        <div className="flex items-center gap-4 lg:hidden">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-sm font-semibold text-primary">
+                            {step.number}
+                          </span>
+                          <h3 className="text-lg font-medium text-foreground">{step.title}</h3>
+                        </div>
+                        <h3 className="hidden text-lg font-medium text-foreground lg:block">{step.title}</h3>
+                        <p className="mt-2 text-sm text-muted-foreground lg:mt-3">{step.description}</p>
                       </div>
-                      <h3 className="hidden text-lg font-medium text-foreground lg:block">{step.title}</h3>
-                      <p className="mt-2 text-sm text-muted-foreground lg:mt-3">{step.description}</p>
                     </div>
                   </div>
 
