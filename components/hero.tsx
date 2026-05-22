@@ -5,7 +5,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { motion, useInView, useMotionValue, useScroll, useTransform, animate } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
+import { MessageCircle } from "lucide-react"
+import { WHATSAPP_URL } from "@/lib/site"
 
 function AnimatedNumber({
   to,
@@ -173,9 +174,16 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.4, ease: "easeOut" }}
             className="mt-10 flex flex-col gap-4 sm:flex-row"
           >
-            <Button size="lg" className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
-              Agendar demonstração
-              <ArrowRight className="ml-2 h-4 w-4" />
+            {/* CTA primário: WhatsApp direto com especialista + bounce */}
+            <Button
+              asChild
+              size="lg"
+              className="cta-bounce rounded-lg bg-primary text-primary-foreground hover:bg-primary/90"
+            >
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="h-4 w-4" />
+                Falar com especialista
+              </a>
             </Button>
             {/* CTA secundário FIX: âncora #processo (antes #how-it-works que não existia) */}
             <Button asChild size="lg" variant="outline" className="rounded-lg border-border text-foreground hover:bg-card">

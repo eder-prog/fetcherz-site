@@ -1,9 +1,11 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
-import { Menu, X } from "lucide-react"
+import { Menu, X, MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Logo } from "@/components/logo"
+import { WHATSAPP_URL } from "@/lib/site"
 
 // Nav atualizada: "Quem usa" removido (WhoUses descontinuado), "Casos" e "FAQ" adicionados
 const navItems = [
@@ -16,25 +18,38 @@ const navItems = [
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  // Header glass adaptativo: transparente sobre o hero, glass sólido ao scrollar.
+  useEffect(() => {
+    let raf = 0
+    const onScroll = () => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 24)
+        raf = 0
+      })
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-border/60 bg-background/80 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="relative h-8 w-8">
-            {/* Logo refinado: paleta white + orange (antes era 3 azuis #2563EB family que conflitavam com accent #F97316) */}
-            <svg viewBox="0 0 40 40" fill="none" className="h-full w-full">
-              {/* Faixa superior do F */}
-              <path d="M6 6L34 6L30 12L10 12L6 6Z" fill="#F5F5F7" />
-              {/* Faixa do meio do F */}
-              <path d="M10 14L28 14L24 20L14 20L10 14Z" fill="#94A0BD" />
-              {/* Barra vertical esquerda */}
-              <path d="M6 6L10 12L14 20L18 28L14 28L6 6Z" fill="#F5F5F7" />
-              {/* Triângulo laranja inferior — accent preservado */}
-              <path d="M14 28L22 28L18 36L14 28Z" fill="#F97316" />
-            </svg>
-          </div>
-          <span className="text-xl font-semibold tracking-tight text-foreground">fetcherz</span>
+        {/* Logo morph: wordmark "Fetcherz" colapsa para só o ícone ao scrollar */}
+        <Link href="/" aria-label="Fetcherz — início">
+          <Logo className="h-8" collapsed={scrolled} priority />
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">
@@ -50,9 +65,16 @@ export function Header() {
         </div>
 
         <div className="hidden md:block">
-          {/* CTA padronizado: "Agendar demonstração" (antes "Agendar demo" — inconsistência micro com Hero/CTA final) */}
-          <Button size="sm" className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
-            Agendar demonstração
+          {/* CTA WhatsApp — sem bounce (âncora fixa no topo) */}
+          <Button
+            asChild
+            size="sm"
+            className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90"
+          >
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="h-4 w-4" />
+              Falar com especialista
+            </a>
           </Button>
         </div>
 
@@ -78,8 +100,20 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <Button size="sm" className="mt-2 w-full rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
-              Agendar demonstração
+            <Button
+              asChild
+              size="sm"
+              className="mt-2 w-full rounded-lg bg-primary text-primary-foreground hover:bg-primary/90"
+            >
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+              >
+                <MessageCircle className="h-4 w-4" />
+                Falar com especialista
+              </a>
             </Button>
           </div>
         </div>

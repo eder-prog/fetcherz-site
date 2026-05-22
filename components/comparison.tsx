@@ -1,8 +1,9 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Check, X, ArrowRight } from "lucide-react"
+import { Check, X, MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { WHATSAPP_URL } from "@/lib/site"
 
 // Linhas REFINADAS: 4 ganharam qualificadores numéricos / redução de jargão
 const comparisonData = [
@@ -127,10 +128,16 @@ export function Comparison() {
           transition={{ delay: 0.3, duration: 0.5, ease: "easeOut" }}
           className="mt-12 text-center"
         >
-          {/* CTA padronizado: "Agendar demonstração" (verbo único de conversão em todos primários) */}
-          <Button size="lg" className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
-            Agendar demonstração
-            <ArrowRight className="ml-2 h-4 w-4" />
+          {/* CTA WhatsApp — falar direto com especialista + bounce */}
+          <Button
+            asChild
+            size="lg"
+            className="cta-bounce rounded-lg bg-primary text-primary-foreground hover:bg-primary/90"
+          >
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="h-4 w-4" />
+              Falar com especialista
+            </a>
           </Button>
         </motion.div>
       </div>

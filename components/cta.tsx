@@ -3,7 +3,8 @@
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
+import { MessageCircle } from "lucide-react"
+import { WHATSAPP_URL } from "@/lib/site"
 
 export function CTA() {
   return (
@@ -92,22 +93,25 @@ export function CTA() {
 
               {/* Subhead PRESERVADO: microcopy de objeção cirúrgica */}
               <p className="mt-6 text-lg text-muted-foreground">
-                Agende uma demonstração de 30 minutos. Sem compromisso, sem enrolação.
+                Fale agora com um especialista pelo WhatsApp. Sem compromisso, sem enrolação.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button size="lg" className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
-                  Agendar demonstração
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-                <Button size="lg" variant="outline" className="rounded-lg border-border bg-background/40 backdrop-blur-sm text-foreground hover:bg-card">
-                  Falar com especialista
+              <div className="mt-8">
+                <Button
+                  asChild
+                  size="lg"
+                  className="cta-bounce rounded-lg bg-primary text-primary-foreground hover:bg-primary/90"
+                >
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-4 w-4" />
+                    Falar com especialista
+                  </a>
                 </Button>
               </div>
 
               {/* Microcopy de fechamento PRESERVADA */}
               <p className="mt-6 text-sm text-muted-foreground">
-                Resposta em até 24h. Reunião com quem entende do seu mercado.
+                Resposta rápida pelo WhatsApp. Atendimento com quem entende do seu mercado.
               </p>
             </motion.div>
           </div>
@@ -127,7 +131,7 @@ export function CTA() {
             </h2>
 
             <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-              Agende uma demonstração de 30 minutos. Sem compromisso, sem enrolação.
+              Fale agora com um especialista pelo WhatsApp. Sem compromisso, sem enrolação.
             </p>
 
             {/* Mobile-only image — between sub e buttons */}
@@ -148,18 +152,21 @@ export function CTA() {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/0 via-transparent to-primary/10" />
             </motion.div>
 
-            <div className="mt-2 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              <Button size="lg" className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
-                Agendar demonstração
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-              <Button size="lg" variant="outline" className="rounded-lg border-border text-foreground hover:bg-card">
-                Falar com especialista
+            <div className="mt-2 flex justify-center">
+              <Button
+                asChild
+                size="lg"
+                className="cta-bounce rounded-lg bg-primary text-primary-foreground hover:bg-primary/90"
+              >
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="h-4 w-4" />
+                  Falar com especialista
+                </a>
               </Button>
             </div>
 
             <p className="mt-6 text-sm text-muted-foreground">
-              Resposta em até 24h. Reunião com quem entende do seu mercado.
+              Resposta rápida pelo WhatsApp. Atendimento com quem entende do seu mercado.
             </p>
           </motion.div>
         </motion.div>

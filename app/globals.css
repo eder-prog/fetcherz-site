@@ -98,3 +98,25 @@ body {
   background: rgba(249, 115, 22, 0.35);
   color: #F5F5F7;
 }
+
+/* Bounce CTA — chama atenção para o botão primário de conversão.
+   Pausa no hover/focus para clique preciso e respeita reduced-motion. */
+@keyframes cta-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.cta-bounce {
+  animation: cta-bounce 1.7s ease-in-out infinite;
+}
+
+.cta-bounce:hover,
+.cta-bounce:focus-visible {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-bounce {
+    animation: none;
+  }
+}
